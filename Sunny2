@@ -1,0 +1,2194 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>النظام الشمسي الذهبي</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&family=Cairo:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --sun-gold: #FF9800;
+            --sun-orange: #FF5722;
+            --sun-yellow: #FFC107;
+            --sky-blue: #1A237E;
+            --sky-light: #E3F2FD;
+            --success: #4CAF50;
+            --warning: #FF9800;
+            --danger: #F44336;
+            --text-dark: #333333;
+            --text-light: #666666;
+            --bg-light: #f9f9f9;
+            --border-radius: 12px;
+            --box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+            line-height: 1.6;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Tajawal', sans-serif;
+            font-weight: 700;
+        }
+
+        .app-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* Header */
+        .app-header {
+            text-align: center;
+            margin-bottom: 30px;
+            position: relative;
+        }
+
+        .app-header h1 {
+            color: var(--sun-gold);
+            font-size: 2.8rem;
+            margin-bottom: 10px;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .app-header p {
+            color: var(--text-light);
+            font-size: 1.2rem;
+        }
+
+        /* Stage Indicator */
+        .stage-indicator {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin: 40px 0;
+            position: relative;
+        }
+
+        .stage-indicator::before {
+            content: '';
+            position: absolute;
+            top: 25px;
+            right: 10%;
+            left: 10%;
+            height: 4px;
+            background-color: #e0e0e0;
+            z-index: 1;
+        }
+
+        .stage-indicator .progress-line {
+            position: absolute;
+            top: 25px;
+            right: 10%;
+            height: 4px;
+            background-color: var(--sun-gold);
+            z-index: 2;
+            transition: var(--transition);
+        }
+
+        .stage {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            z-index: 3;
+            position: relative;
+        }
+
+        .stage-circle {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background-color: #e0e0e0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.5rem;
+            color: white;
+            margin-bottom: 10px;
+            transition: var(--transition);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .stage.active .stage-circle {
+            background-color: var(--sun-gold);
+            transform: scale(1.1);
+        }
+
+        .stage.completed .stage-circle {
+            background-color: var(--success);
+        }
+
+        .stage-title {
+            font-weight: 600;
+            color: var(--text-light);
+            transition: var(--transition);
+        }
+
+        .stage.active .stage-title {
+            color: var(--sun-gold);
+            font-weight: 700;
+        }
+
+        /* Stage Content */
+        .stage-content {
+            display: none;
+            background-color: white;
+            border-radius: var(--border-radius);
+            padding: 30px;
+            box-shadow: var(--box-shadow);
+            animation: fadeIn 0.5s ease;
+        }
+
+        .stage-content.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .stage-header {
+            text-align: center;
+            margin-bottom: 30px;
+            position: relative;
+        }
+
+        .stage-header h2 {
+            color: var(--sky-blue);
+            font-size: 2.2rem;
+            margin-bottom: 10px;
+        }
+
+        .stage-header p {
+            color: var(--text-light);
+            font-size: 1.1rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .sun-icon {
+            font-size: 4rem;
+            color: var(--sun-yellow);
+            margin-bottom: 20px;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        /* Form Elements */
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--sky-blue);
+            font-size: 1.1rem;
+        }
+
+        .slider-container {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .slider-container input[type="range"] {
+            flex: 1;
+            height: 10px;
+            border-radius: 5px;
+            background: #e0e0e0;
+            outline: none;
+            -webkit-appearance: none;
+        }
+
+        .slider-container input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            width: 25px;
+            height: 25px;
+            border-radius: 50%;
+            background: var(--sun-gold);
+            cursor: pointer;
+            border: 3px solid white;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+        }
+
+        .age-value {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--sun-orange);
+            min-width: 50px;
+            text-align: center;
+        }
+
+        .radio-group, .season-group {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .radio-option, .season-option {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+            padding: 10px 15px;
+            border-radius: 8px;
+            border: 2px solid #e0e0e0;
+            transition: var(--transition);
+        }
+
+        .radio-option:hover, .season-option:hover {
+            border-color: var(--sun-yellow);
+        }
+
+        .radio-option.selected, .season-option.selected {
+            border-color: var(--sun-gold);
+            background-color: rgba(255, 152, 0, 0.05);
+        }
+
+        .radio-option input, .season-option input {
+            display: none;
+        }
+
+        .custom-select {
+            position: relative;
+            width: 100%;
+        }
+
+        .select-selected {
+            padding: 15px;
+            border-radius: 8px;
+            border: 2px solid #e0e0e0;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: var(--transition);
+        }
+
+        .select-selected:hover {
+            border-color: var(--sun-yellow);
+        }
+
+        .select-items {
+            display: none;
+            position: absolute;
+            top: 100%;
+            left: 0;
+            right: 0;
+            z-index: 99;
+            background-color: white;
+            border-radius: 8px;
+            border: 2px solid #e0e0e0;
+            margin-top: 5px;
+            max-height: 300px;
+            overflow-y: auto;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .select-item {
+            padding: 12px 15px;
+            cursor: pointer;
+            transition: var(--transition);
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        .select-item:hover {
+            background-color: rgba(255, 152, 0, 0.1);
+        }
+
+        .select-item:last-child {
+            border-bottom: none;
+        }
+
+        /* Stage 2 Specific */
+        .location-methods {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .method-option {
+            flex: 1;
+            padding: 20px;
+            border-radius: var(--border-radius);
+            border: 2px solid #e0e0e0;
+            cursor: pointer;
+            transition: var(--transition);
+            text-align: center;
+        }
+
+        .method-option.selected {
+            border-color: var(--sun-gold);
+            background-color: rgba(255, 152, 0, 0.05);
+        }
+
+        .method-option i {
+            font-size: 2rem;
+            color: var(--sun-gold);
+            margin-bottom: 10px;
+        }
+
+        .manual-input {
+            margin-top: 25px;
+            padding: 25px;
+            border-radius: var(--border-radius);
+            border: 2px dashed #e0e0e0;
+            display: none;
+        }
+
+        .manual-input.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .input-row {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+
+        .input-row .form-group {
+            flex: 1;
+            margin-bottom: 0;
+        }
+
+        .readiness-indicator {
+            margin-top: 30px;
+            text-align: center;
+        }
+
+        .progress-bar {
+            height: 10px;
+            background-color: #e0e0e0;
+            border-radius: 5px;
+            margin: 15px 0;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background-color: var(--success);
+            border-radius: 5px;
+            transition: width 0.5s ease;
+        }
+
+        /* Stage 3 Specific */
+        .stage3-sections {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 25px;
+            margin-top: 30px;
+        }
+
+        @media (min-width: 992px) {
+            .stage3-sections {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        .section-card {
+            background-color: white;
+            border-radius: var(--border-radius);
+            padding: 25px;
+            box-shadow: var(--box-shadow);
+            border-top: 5px solid var(--sun-gold);
+            transition: var(--transition);
+            height: 100%;
+        }
+
+        .section-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+        }
+
+        .section-card h3 {
+            color: var(--sky-blue);
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .weather-info {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .weather-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin: 5px;
+        }
+
+        .weather-icon {
+            font-size: 1.8rem;
+            color: var(--sun-gold);
+        }
+
+        .day-progress {
+            margin: 20px 0;
+        }
+
+        .time-slot {
+            background-color: rgba(255, 152, 0, 0.05);
+            border-radius: 8px;
+            padding: 15px;
+            margin-bottom: 15px;
+            border-right: 4px solid var(--sun-gold);
+        }
+
+        .time-slot-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        .breathing-circle {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            border: 8px solid var(--sun-yellow);
+            margin: 20px auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--sun-gold);
+            position: relative;
+            animation: breath 4s infinite ease-in-out;
+        }
+
+        @keyframes breath {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        .timer {
+            font-family: 'Courier New', monospace;
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: var(--sun-orange);
+            text-align: center;
+            margin: 20px 0;
+        }
+
+        .exercise-controls {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .progress-indicators {
+            margin: 20px 0;
+        }
+
+        .indicator {
+            margin-bottom: 15px;
+        }
+
+        .indicator-label {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 5px;
+        }
+
+        .indicator-bar {
+            height: 10px;
+            background-color: #e0e0e0;
+            border-radius: 5px;
+            overflow: hidden;
+        }
+
+        .indicator-fill {
+            height: 100%;
+            border-radius: 5px;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            margin-top: 25px;
+            flex-wrap: wrap;
+        }
+
+        /* Modal Styles */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: rgba(0, 0, 0, 0.5);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .modal-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .modal {
+            background-color: white;
+            border-radius: var(--border-radius);
+            padding: 30px;
+            width: 90%;
+            max-width: 500px;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+            transform: translateY(-20px);
+            transition: transform 0.3s ease;
+        }
+
+        .modal-overlay.active .modal {
+            transform: translateY(0);
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .modal-header h3 {
+            color: var(--sky-blue);
+            margin: 0;
+        }
+
+        .close-modal {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--text-light);
+        }
+
+        .modal-body {
+            margin-bottom: 20px;
+        }
+
+        .modal-footer {
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+        }
+
+        /* Buttons */
+        .btn {
+            padding: 12px 25px;
+            border-radius: 8px;
+            border: none;
+            font-family: 'Tajawal', sans-serif;
+            font-weight: 600;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .btn-primary {
+            background-color: var(--sun-gold);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--sun-orange);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(255, 87, 34, 0.2);
+        }
+
+        .btn-secondary {
+            background-color: white;
+            color: var(--sun-gold);
+            border: 2px solid var(--sun-gold);
+        }
+
+        .btn-secondary:hover {
+            background-color: rgba(255, 152, 0, 0.05);
+        }
+
+        .btn-small {
+            padding: 8px 15px;
+            font-size: 0.9rem;
+        }
+
+        .btn-icon {
+            padding: 10px;
+            border-radius: 50%;
+            min-width: 40px;
+            min-height: 40px;
+        }
+
+        .btn-success {
+            background-color: var(--success);
+            color: white;
+        }
+
+        .btn-success:hover {
+            background-color: #45a049;
+        }
+
+        .btn-danger {
+            background-color: var(--danger);
+            color: white;
+        }
+
+        .btn-danger:hover {
+            background-color: #d32f2f;
+        }
+
+        .navigation-buttons {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 40px;
+        }
+
+        /* Footer */
+        .app-footer {
+            text-align: center;
+            margin-top: 50px;
+            padding-top: 20px;
+            border-top: 1px solid #e0e0e0;
+            color: var(--text-light);
+            font-size: 0.9rem;
+        }
+
+        /* Input Styles */
+        input[type="text"],
+        input[type="tel"],
+        select,
+        textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-family: 'Cairo', sans-serif;
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+
+        input[type="text"]:focus,
+        input[type="tel"]:focus,
+        select:focus,
+        textarea:focus {
+            outline: none;
+            border-color: var(--sun-gold);
+            box-shadow: 0 0 0 3px rgba(255, 152, 0, 0.1);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .app-header h1 {
+                font-size: 2.2rem;
+            }
+            
+            .stage-content {
+                padding: 20px;
+            }
+            
+            .input-row {
+                flex-direction: column;
+                gap: 0;
+            }
+            
+            .radio-group, .season-group {
+                flex-direction: column;
+            }
+            
+            .location-methods {
+                flex-direction: column;
+            }
+            
+            .stage-indicator::before {
+                right: 15%;
+                left: 15%;
+            }
+            
+            .stage-indicator .progress-line {
+                right: 15%;
+            }
+            
+            .modal {
+                width: 95%;
+                padding: 20px;
+            }
+        }
+
+        /* Utility Classes */
+        .hidden {
+            display: none !important;
+        }
+
+        .text-center {
+            text-align: center;
+        }
+
+        .mt-20 {
+            margin-top: 20px;
+        }
+
+        .mt-30 {
+            margin-top: 30px;
+        }
+
+        .mb-20 {
+            margin-bottom: 20px;
+        }
+
+        /* Notification */
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 15px 20px;
+            border-radius: 8px;
+            background-color: white;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            z-index: 1001;
+            transform: translateX(100%);
+            transition: transform 0.3s ease;
+        }
+
+        .notification.show {
+            transform: translateX(0);
+        }
+
+        .notification.success {
+            border-right: 4px solid var(--success);
+        }
+
+        .notification.error {
+            border-right: 4px solid var(--danger);
+        }
+
+        .notification.warning {
+            border-right: 4px solid var(--warning);
+        }
+
+        .notification-icon {
+            font-size: 1.5rem;
+        }
+
+        .notification.success .notification-icon {
+            color: var(--success);
+        }
+
+        .notification.error .notification-icon {
+            color: var(--danger);
+        }
+
+        .notification.warning .notification-icon {
+            color: var(--warning);
+        }
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="app-header">
+            <h1>النظام الشمسي الذهبي</h1>
+            <p>تطبيق صفحة واحدة للحصول على برنامجك الشمسي المخصص</p>
+        </header>
+
+        <!-- Stage Indicator -->
+        <div class="stage-indicator">
+            <div class="progress-line" id="progressLine"></div>
+            
+            <div class="stage active" data-stage="1">
+                <div class="stage-circle">1</div>
+                <div class="stage-title">البيانات الأساسية</div>
+            </div>
+            
+            <div class="stage" data-stage="2">
+                <div class="stage-circle">2</div>
+                <div class="stage-title">تحديد الموقع</div>
+            </div>
+            
+            <div class="stage" data-stage="3">
+                <div class="stage-circle">3</div>
+                <div class="stage-title">النتائج والتدريبات</div>
+            </div>
+        </div>
+
+        <!-- Stage 1: Basic Settings -->
+        <div class="stage-content active" id="stage1">
+            <div class="stage-header">
+                <div class="sun-icon">
+                    <i class="fas fa-sun"></i>
+                </div>
+                <h2>تعريف النظام بك</h2>
+                <p>أدخل معلوماتك الشخصية الأساسية للحصول على برنامج شمسي مخصص لك</p>
+            </div>
+
+            <div class="form-group">
+                <label for="age">العمر:</label>
+                <div class="slider-container">
+                    <input type="range" id="age" min="5" max="100" value="30" class="slider">
+                    <div class="age-value" id="ageValue">30</div>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>النوع:</label>
+                <div class="radio-group" id="genderGroup">
+                    <div class="radio-option selected" data-value="male">
+                        <input type="radio" id="male" name="gender" value="male" checked>
+                        <span>ذكر</span>
+                    </div>
+                    <div class="radio-option" data-value="female">
+                        <input type="radio" id="female" name="gender" value="female">
+                        <span>أنثى</span>
+                    </div>
+                    <div class="radio-option" data-value="other">
+                        <input type="radio" id="other" name="gender" value="other">
+                        <span>آخر</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="skinType">نوع البشرة:</label>
+                <div class="custom-select">
+                    <div class="select-selected" id="skinTypeSelected">
+                        <span>النوع 3: متوسطة (عربية نموذجية)</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="select-items" id="skinTypeOptions">
+                        <div class="select-item" data-value="1">النوع 1: فاتحة جداً (أوروبية)</div>
+                        <div class="select-item" data-value="2">النوع 2: فاتحة (تسمر قليلاً)</div>
+                        <div class="select-item" data-value="3" class="selected">النوع 3: متوسطة (عربية نموذجية)</div>
+                        <div class="select-item" data-value="4">النوع 4: زيتونية (شامية)</div>
+                        <div class="select-item" data-value="5">النوع 5: بنية (جنوب آسيا)</div>
+                        <div class="select-item" data-value="6">النوع 6: داكنة (إفريقية)</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>الفصل الحالي:</label>
+                <div class="season-group" id="seasonGroup">
+                    <div class="season-option" data-value="spring">
+                        <input type="radio" id="spring" name="season" value="spring">
+                        <span>ربيع</span>
+                    </div>
+                    <div class="season-option selected" data-value="summer">
+                        <input type="radio" id="summer" name="season" value="summer" checked>
+                        <span>صيف</span>
+                    </div>
+                    <div class="season-option" data-value="autumn">
+                        <input type="radio" id="autumn" name="season" value="autumn">
+                        <span>خريف</span>
+                    </div>
+                    <div class="season-option" data-value="winter">
+                        <input type="radio" id="winter" name="season" value="winter">
+                        <span>شتاء</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="navigation-buttons">
+                <div></div> <!-- Empty div for spacing -->
+                <button class="btn btn-primary" id="nextStage1">
+                    التالي <i class="fas fa-arrow-left"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Stage 2: Location -->
+        <div class="stage-content" id="stage2">
+            <div class="stage-header">
+                <h2>أين توجد تحت الشمس؟</h2>
+                <p>حدد موقعك للحسابات الفلكية الدقيقة</p>
+            </div>
+
+            <div class="form-group">
+                <label>طريقة التحديد:</label>
+                <div class="location-methods" id="locationMethods">
+                    <div class="method-option selected" data-method="auto">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <h4>تحديد تلقائي (GPS)</h4>
+                        <p>استخدام موقعك الحالي</p>
+                    </div>
+                    <div class="method-option" data-method="manual">
+                        <i class="fas fa-keyboard"></i>
+                        <h4>إدخال يدوي</h4>
+                        <p>أدخل بيانات الموقع يدوياً</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="manual-input" id="manualInput">
+                <div class="input-row">
+                    <div class="form-group">
+                        <label for="country">الدولة:</label>
+                        <div class="custom-select">
+                            <div class="select-selected" id="countrySelected">
+                                <span>المملكة العربية السعودية 🇸🇦</span>
+                                <i class="fas fa-chevron-down"></i>
+                            </div>
+                            <div class="select-items" id="countryOptions">
+                                <div class="select-item" data-value="sa">المملكة العربية السعودية 🇸🇦</div>
+                                <div class="select-item" data-value="ae">الإمارات العربية المتحدة 🇦🇪</div>
+                                <div class="select-item" data-value="eg">مصر 🇪🇬</div>
+                                <div class="select-item" data-value="jo">الأردن 🇯🇴</div>
+                                <div class="select-item" data-value="lb">لبنان 🇱🇧</div>
+                                <div class="select-item" data-value="other">دولة أخرى</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="city">المدينة:</label>
+                        <input type="text" id="city" class="select-selected" placeholder="اكتب اسم المدينة" value="الرياض">
+                    </div>
+                </div>
+                
+                <div class="input-row">
+                    <div class="form-group">
+                        <label for="latitude">خط العرض:</label>
+                        <input type="text" id="latitude" class="select-selected" value="24.7136°">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="longitude">خط الطول:</label>
+                        <input type="text" id="longitude" class="select-selected" value="46.6753°">
+                    </div>
+                </div>
+                
+                <div class="text-center mt-20">
+                    <button class="btn btn-secondary" id="useCurrentLocation">
+                        <i class="fas fa-location-arrow"></i> استخدام موقعي الحالي
+                    </button>
+                </div>
+            </div>
+
+            <div class="readiness-indicator">
+                <label>مؤشر جاهزية البيانات:</label>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="readinessFill" style="width: 70%"></div>
+                </div>
+                <div id="readinessPercent">70%</div>
+            </div>
+
+            <div class="navigation-buttons">
+                <button class="btn btn-secondary" id="prevStage2">
+                    <i class="fas fa-arrow-right"></i> السابق
+                </button>
+                <button class="btn btn-primary" id="nextStage2">
+                    التالي <i class="fas fa-arrow-left"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Stage 3: Results -->
+        <div class="stage-content" id="stage3">
+            <div class="stage-header">
+                <h2>برنامجك الشمسي الذهبي</h2>
+                <p>استفد من برنامجك الشمسي المخصص والتدريبات التفاعلية</p>
+            </div>
+
+            <div class="stage3-sections">
+                <!-- اليوم والطقس -->
+                <div class="section-card">
+                    <h3><i class="fas fa-sun"></i> اليوم والطقس</h3>
+                    
+                    <div class="weather-info">
+                        <div class="weather-item">
+                            <i class="fas fa-temperature-high weather-icon"></i>
+                            <span>32°C</span>
+                        </div>
+                        <div class="weather-item">
+                            <i class="fas fa-cloud weather-icon"></i>
+                            <span>20% غيوم</span>
+                        </div>
+                        <div class="weather-item">
+                            <i class="fas fa-wind weather-icon"></i>
+                            <span>15 كم/س</span>
+                        </div>
+                        <div class="weather-item">
+                            <i class="fas fa-radiation-alt weather-icon"></i>
+                            <span>UV 7 مرتفع</span>
+                        </div>
+                    </div>
+                    
+                    <div class="day-progress">
+                        <label>تقدم اليوم:</label>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 50%; background-color: var(--sun-gold);"></div>
+                        </div>
+                        <div class="text-center">50% مكتمل</div>
+                    </div>
+                    
+                    <h4 class="mt-20 mb-20">الأوقات الذهبية للتعرض:</h4>
+                    
+                    <div class="time-slot">
+                        <div class="time-slot-header">
+                            <span><i class="far fa-clock"></i> 08:30 ص - 20 دقيقة</span>
+                            <button class="btn btn-small btn-primary set-reminder" data-time="08:30">
+                                <i class="far fa-bell"></i> تنبيه
+                            </button>
+                        </div>
+                        <p>أفضل وقت لفيتامين د</p>
+                    </div>
+                    
+                    <div class="time-slot">
+                        <div class="time-slot-header">
+                            <span><i class="far fa-clock"></i> 10:15 ص - 15 دقيقة</span>
+                            <button class="btn btn-small btn-primary set-reminder" data-time="10:15">
+                                <i class="far fa-bell"></i> تنبيه
+                            </button>
+                        </div>
+                        <p>شحن الطاقة الحيوية</p>
+                    </div>
+                    
+                    <div class="time-slot">
+                        <div class="time-slot-header">
+                            <span><i class="far fa-clock"></i> 03:45 م - 10 دقائق</span>
+                            <button class="btn btn-small btn-primary set-reminder" data-time="15:45">
+                                <i class="far fa-bell"></i> تنبيه
+                            </button>
+                        </div>
+                        <p>جلسة مسائية معتدلة</p>
+                    </div>
+                </div>
+                
+                <!-- التدريبات والتمارين -->
+                <div class="section-card">
+                    <h3><i class="fas fa-running"></i> التدريبات والتمارين</h3>
+                    
+                    <div class="breathing-circle" id="breathingCircle">
+                        تنفس<br>امسك<br>أخرج
+                    </div>
+                    
+                    <div class="timer" id="exerciseTimer">04:32</div>
+                    
+                    <div class="exercise-controls">
+                        <button class="btn btn-primary btn-icon" id="startExercise">
+                            <i class="fas fa-play"></i>
+                        </button>
+                        <button class="btn btn-secondary btn-icon" id="pauseExercise" disabled>
+                            <i class="fas fa-pause"></i>
+                        </button>
+                        <button class="btn btn-secondary btn-icon" id="resetExercise">
+                            <i class="fas fa-redo"></i>
+                        </button>
+                    </div>
+                    
+                    <h4 class="mt-30 mb-20">التمارين المتاحة:</h4>
+                    
+                    <div class="exercise-list">
+                        <div class="time-slot exercise-item" data-exercise="1">
+                            <p><i class="fas fa-lungs"></i> تمرين 1: التنفس الشمسي (4-7-8)</p>
+                            <button class="btn btn-small btn-primary mt-10 select-exercise" data-exercise="1">اختيار</button>
+                        </div>
+                        <div class="time-slot exercise-item" data-exercise="2">
+                            <p><i class="fas fa-spa"></i> تمرين 2: تأمل الفوتونات</p>
+                            <button class="btn btn-small btn-primary mt-10 select-exercise" data-exercise="2">اختيار</button>
+                        </div>
+                        <div class="time-slot exercise-item" data-exercise="3">
+                            <p><i class="fas fa-hands"></i> تمرين 3: تمدد الطاقة</p>
+                            <button class="btn btn-small btn-primary mt-10 select-exercise" data-exercise="3">اختيار</button>
+                        </div>
+                        <div class="time-slot exercise-item" data-exercise="4">
+                            <p><i class="fas fa-battery-full"></i> تمرين 4: تخزين الذهب الشمسي</p>
+                            <button class="btn btn-small btn-primary mt-10 select-exercise" data-exercise="4">اختيار</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- النصائح والتخزين -->
+                <div class="section-card">
+                    <h3><i class="fas fa-lightbulb"></i> النصائح والتخزين</h3>
+                    
+                    <div class="progress-indicators">
+                        <label class="mb-20">مؤشرات طاقتك اليومية:</label>
+                        
+                        <div class="indicator">
+                            <div class="indicator-label">
+                                <span>فيتامين د:</span>
+                                <span id="vitaminDValue">70%</span>
+                            </div>
+                            <div class="indicator-bar">
+                                <div class="indicator-fill" id="vitaminDBar" style="width: 70%; background-color: var(--sun-orange);"></div>
+                            </div>
+                        </div>
+                        
+                        <div class="indicator">
+                            <div class="indicator-label">
+                                <span>الطاقة:</span>
+                                <span id="energyValue">90%</span>
+                            </div>
+                            <div class="indicator-bar">
+                                <div class="indicator-fill" id="energyBar" style="width: 90%; background-color: var(--success);"></div>
+                            </div>
+                        </div>
+                        
+                        <div class="indicator">
+                            <div class="indicator-label">
+                                <span>الكفاءة:</span>
+                                <span id="efficiencyValue">50%</span>
+                            </div>
+                            <div class="indicator-bar">
+                                <div class="indicator-fill" id="efficiencyBar" style="width: 50%; background-color: var(--warning);"></div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <h4 class="mt-30 mb-20">نصائح التخزين الأمثل:</h4>
+                    
+                    <div class="tips-list">
+                        <div class="time-slot">
+                            <p><i class="fas fa-check-circle" style="color: var(--success);"></i> تعرض لظهرك 61.8% من الوقت وبطنك 38.2%</p>
+                        </div>
+                        <div class="time-slot">
+                            <p><i class="fas fa-check-circle" style="color: var(--success);"></i> اشرب 1.8 لتر ماء خلال ساعتين بعد التعرض</p>
+                        </div>
+                        <div class="time-slot">
+                            <p><i class="fas fa-check-circle" style="color: var(--success);"></i> تناول أطعمة غنية بالمغنيسيوم مساءً</p>
+                        </div>
+                        <div class="time-slot">
+                            <p><i class="fas fa-check-circle" style="color: var(--success);"></i> نم في ظلام تام لتعزيز الميلاتونين</p>
+                        </div>
+                    </div>
+                    
+                    <div class="action-buttons mt-30">
+                        <button class="btn btn-primary" id="saveReportBtn">
+                            <i class="fas fa-download"></i> حفظ التقرير
+                        </button>
+                        <button class="btn btn-secondary" id="shareReportBtn">
+                            <i class="fas fa-share-alt"></i> مشاركة
+                        </button>
+                        <button class="btn btn-secondary" id="refreshReportBtn">
+                            <i class="fas fa-redo"></i> تحديث
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="navigation-buttons">
+                <button class="btn btn-secondary" id="prevStage3">
+                    <i class="fas fa-arrow-right"></i> السابق
+                </button>
+                <button class="btn btn-primary" id="restartApp">
+                    <i class="fas fa-redo"></i> بدء جديد
+                </button>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <footer class="app-footer">
+            <p>© 2023 النظام الشمسي الذهبي. جميع الحقوق محفوظة.</p>
+            <p>تم التطوير باستخدام أحدث التقنيات الفلكية والطبية</p>
+        </footer>
+    </div>
+
+    <!-- Modal for WhatsApp Sharing -->
+    <div class="modal-overlay" id="shareModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h3>مشاركة التقرير عبر واتساب</h3>
+                <button class="close-modal" id="closeShareModal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label for="whatsappNumber">رقم الهاتف:</label>
+                    <input type="tel" id="whatsappNumber" placeholder="مثال: 966501234567">
+                    <small style="color: var(--text-light); display: block; margin-top: 5px;">أدخل الرقم مع رمز الدولة (966 للسعودية)</small>
+                </div>
+                <div class="form-group">
+                    <label for="shareMessage">رسالة إضافية (اختياري):</label>
+                    <textarea id="shareMessage" rows="3" placeholder="اكتب رسالة إضافية هنا..."></textarea>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" id="cancelShare">إلغاء</button>
+                <button class="btn btn-primary" id="confirmShare">مشاركة</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal for Save Report -->
+    <div class="modal-overlay" id="saveModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h3>حفظ التقرير</h3>
+                <button class="close-modal" id="closeSaveModal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p>اختر صيغة الملف لحفظ التقرير:</p>
+                <div class="radio-group" id="formatGroup" style="margin-top: 15px;">
+                    <div class="radio-option selected" data-format="pdf">
+                        <input type="radio" id="formatPdf" name="format" value="pdf" checked>
+                        <span>PDF (للطباعة)</span>
+                    </div>
+                    <div class="radio-option" data-format="text">
+                        <input type="radio" id="formatText" name="format" value="text">
+                        <span>نص (TXT)</span>
+                    </div>
+                    <div class="radio-option" data-format="image">
+                        <input type="radio" id="formatImage" name="format" value="image">
+                        <span>صورة (PNG)</span>
+                    </div>
+                </div>
+                <div class="form-group mt-20">
+                    <label for="reportName">اسم الملف:</label>
+                    <input type="text" id="reportName" value="تقرير-الشمسي-الذهبي">
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" id="cancelSave">إلغاء</button>
+                <button class="btn btn-primary" id="confirmSave">حفظ</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Notification Area -->
+    <div id="notificationArea"></div>
+
+    <script>
+        // الحالة العامة للتطبيق
+        const appState = {
+            currentStage: 1,
+            
+            userData: {
+                age: 30,
+                gender: 'male',
+                skinType: 3,
+                season: 'summer'
+            },
+            
+            locationData: {
+                country: 'sa',
+                city: 'الرياض',
+                latitude: 24.7136,
+                longitude: 46.6753,
+                autoDetected: false,
+                method: 'auto'
+            },
+            
+            calculations: {
+                goldenTimes: [
+                    { time: '08:30 ص', duration: '20 دقيقة', description: 'أفضل وقت لفيتامين د' },
+                    { time: '10:15 ص', duration: '15 دقيقة', description: 'شحن الطاقة الحيوية' },
+                    { time: '03:45 م', duration: '10 دقائق', description: 'جلسة مسائية معتدلة' }
+                ],
+                progress: {
+                    vitaminD: 70,
+                    energy: 90,
+                    efficiency: 50
+                }
+            },
+            
+            training: {
+                isActive: false,
+                timeLeft: 272, // ثواني
+                currentExercise: 1,
+                timerInterval: null,
+                breathingPhase: 0 // 0: تنفس, 1: امسك, 2: أخرج
+            }
+        };
+
+        // العناصر الرئيسية في DOM
+        const stageElements = {
+            stage1: document.getElementById('stage1'),
+            stage2: document.getElementById('stage2'),
+            stage3: document.getElementById('stage3'),
+            stages: document.querySelectorAll('.stage'),
+            progressLine: document.getElementById('progressLine'),
+            ageSlider: document.getElementById('age'),
+            ageValue: document.getElementById('ageValue'),
+            skinTypeSelected: document.getElementById('skinTypeSelected'),
+            skinTypeOptions: document.getElementById('skinTypeOptions'),
+            countrySelected: document.getElementById('countrySelected'),
+            countryOptions: document.getElementById('countryOptions'),
+            manualInput: document.getElementById('manualInput'),
+            locationMethods: document.getElementById('locationMethods'),
+            readinessFill: document.getElementById('readinessFill'),
+            readinessPercent: document.getElementById('readinessPercent'),
+            exerciseTimer: document.getElementById('exerciseTimer'),
+            breathingCircle: document.getElementById('breathingCircle'),
+            startExercise: document.getElementById('startExercise'),
+            pauseExercise: document.getElementById('pauseExercise'),
+            resetExercise: document.getElementById('resetExercise'),
+            // Modals
+            shareModal: document.getElementById('shareModal'),
+            saveModal: document.getElementById('saveModal'),
+            closeShareModal: document.getElementById('closeShareModal'),
+            closeSaveModal: document.getElementById('closeSaveModal'),
+            cancelShare: document.getElementById('cancelShare'),
+            cancelSave: document.getElementById('cancelSave'),
+            confirmShare: document.getElementById('confirmShare'),
+            confirmSave: document.getElementById('confirmSave'),
+            // Report buttons
+            saveReportBtn: document.getElementById('saveReportBtn'),
+            shareReportBtn: document.getElementById('shareReportBtn'),
+            refreshReportBtn: document.getElementById('refreshReportBtn'),
+            // Progress bars
+            vitaminDValue: document.getElementById('vitaminDValue'),
+            vitaminDBar: document.getElementById('vitaminDBar'),
+            energyValue: document.getElementById('energyValue'),
+            energyBar: document.getElementById('energyBar'),
+            efficiencyValue: document.getElementById('efficiencyValue'),
+            efficiencyBar: document.getElementById('efficiencyBar')
+        };
+
+        // تهيئة التطبيق
+        document.addEventListener('DOMContentLoaded', function() {
+            initEventListeners();
+            updateStageIndicator();
+            loadFromLocalStorage();
+            updateExerciseTimerDisplay();
+        });
+
+        // إعداد مستمعي الأحداث
+        function initEventListeners() {
+            // التنقل بين المراحل
+            document.getElementById('nextStage1').addEventListener('click', () => goToStage(2));
+            document.getElementById('nextStage2').addEventListener('click', () => goToStage(3));
+            document.getElementById('prevStage2').addEventListener('click', () => goToStage(1));
+            document.getElementById('prevStage3').addEventListener('click', () => goToStage(2));
+            document.getElementById('restartApp').addEventListener('click', restartApp);
+            
+            // تحديث شريط العمر
+            stageElements.ageSlider.addEventListener('input', function() {
+                stageElements.ageValue.textContent = this.value;
+                appState.userData.age = parseInt(this.value);
+                saveToLocalStorage();
+            });
+            
+            // اختيار النوع
+            document.querySelectorAll('#genderGroup .radio-option').forEach(option => {
+                option.addEventListener('click', function() {
+                    document.querySelectorAll('#genderGroup .radio-option').forEach(opt => opt.classList.remove('selected'));
+                    this.classList.add('selected');
+                    appState.userData.gender = this.getAttribute('data-value');
+                    saveToLocalStorage();
+                });
+            });
+            
+            // اختيار الفصل
+            document.querySelectorAll('#seasonGroup .season-option').forEach(option => {
+                option.addEventListener('click', function() {
+                    document.querySelectorAll('#seasonGroup .season-option').forEach(opt => opt.classList.remove('selected'));
+                    this.classList.add('selected');
+                    appState.userData.season = this.getAttribute('data-value');
+                    saveToLocalStorage();
+                });
+            });
+            
+            // قائمة أنواع البشرة المنسدلة
+            stageElements.skinTypeSelected.addEventListener('click', function() {
+                stageElements.skinTypeOptions.style.display = 
+                    stageElements.skinTypeOptions.style.display === 'block' ? 'none' : 'block';
+            });
+            
+            document.querySelectorAll('#skinTypeOptions .select-item').forEach(item => {
+                item.addEventListener('click', function() {
+                    const value = this.getAttribute('data-value');
+                    const text = this.textContent;
+                    
+                    stageElements.skinTypeSelected.querySelector('span').textContent = text;
+                    stageElements.skinTypeOptions.style.display = 'none';
+                    
+                    appState.userData.skinType = parseInt(value);
+                    saveToLocalStorage();
+                });
+            });
+            
+            // طرق تحديد الموقع
+            document.querySelectorAll('#locationMethods .method-option').forEach(option => {
+                option.addEventListener('click', function() {
+                    document.querySelectorAll('#locationMethods .method-option').forEach(opt => opt.classList.remove('selected'));
+                    this.classList.add('selected');
+                    
+                    const method = this.getAttribute('data-method');
+                    appState.locationData.method = method;
+                    
+                    if (method === 'manual') {
+                        stageElements.manualInput.classList.add('active');
+                        updateReadinessIndicator(50);
+                    } else {
+                        stageElements.manualInput.classList.remove('active');
+                        updateReadinessIndicator(70);
+                        simulateGPSLocation();
+                    }
+                    
+                    saveToLocalStorage();
+                });
+            });
+            
+            // قائمة الدول المنسدلة
+            stageElements.countrySelected.addEventListener('click', function() {
+                stageElements.countryOptions.style.display = 
+                    stageElements.countryOptions.style.display === 'block' ? 'none' : 'block';
+            });
+            
+            document.querySelectorAll('#countryOptions .select-item').forEach(item => {
+                item.addEventListener('click', function() {
+                    const value = this.getAttribute('data-value');
+                    const text = this.textContent;
+                    
+                    stageElements.countrySelected.querySelector('span').textContent = text;
+                    stageElements.countryOptions.style.display = 'none';
+                    
+                    appState.locationData.country = value;
+                    updateCityByCountry(value);
+                    saveToLocalStorage();
+                    updateReadinessIndicator(80);
+                });
+            });
+            
+            // استخدام الموقع الحالي
+            document.getElementById('useCurrentLocation').addEventListener('click', simulateGPSLocation);
+            
+            // تدريبات التنفس
+            stageElements.startExercise.addEventListener('click', startExerciseTimer);
+            stageElements.pauseExercise.addEventListener('click', pauseExerciseTimer);
+            stageElements.resetExercise.addEventListener('click', resetExerciseTimer);
+            
+            // اختيار التمارين
+            document.querySelectorAll('.select-exercise').forEach(button => {
+                button.addEventListener('click', function() {
+                    const exerciseId = this.getAttribute('data-exercise');
+                    selectExercise(parseInt(exerciseId));
+                });
+            });
+            
+            // إعداد التنبيهات
+            document.querySelectorAll('.set-reminder').forEach(button => {
+                button.addEventListener('click', function() {
+                    const time = this.getAttribute('data-time');
+                    setReminder(time);
+                });
+            });
+            
+            // حفظ التقرير
+            stageElements.saveReportBtn.addEventListener('click', openSaveModal);
+            stageElements.confirmSave.addEventListener('click', saveReport);
+            stageElements.cancelSave.addEventListener('click', closeSaveModal);
+            stageElements.closeSaveModal.addEventListener('click', closeSaveModal);
+            
+            // مشاركة التقرير
+            stageElements.shareReportBtn.addEventListener('click', openShareModal);
+            stageElements.confirmShare.addEventListener('click', shareToWhatsApp);
+            stageElements.cancelShare.addEventListener('click', closeShareModal);
+            stageElements.closeShareModal.addEventListener('click', closeShareModal);
+            
+            // تحديث التقرير
+            stageElements.refreshReportBtn.addEventListener('click', refreshReport);
+            
+            // إغلاق القوائم المنسدلة عند النقر خارجها
+            document.addEventListener('click', function(e) {
+                if (!stageElements.skinTypeSelected.contains(e.target)) {
+                    stageElements.skinTypeOptions.style.display = 'none';
+                }
+                
+                if (!stageElements.countrySelected.contains(e.target)) {
+                    stageElements.countryOptions.style.display = 'none';
+                }
+                
+                // إغلاق المودال عند النقر خارجها
+                if (e.target === stageElements.shareModal) {
+                    closeShareModal();
+                }
+                if (e.target === stageElements.saveModal) {
+                    closeSaveModal();
+                }
+            });
+        }
+
+        // الانتقال بين المراحل
+        function goToStage(stageNumber) {
+            // تحديث الحالة
+            appState.currentStage = stageNumber;
+            
+            // إخفاء كل المراحل
+            document.querySelectorAll('.stage-content').forEach(stage => {
+                stage.classList.remove('active');
+            });
+            
+            // إظهار المرحلة المطلوبة
+            document.getElementById(`stage${stageNumber}`).classList.add('active');
+            
+            // تحديث مؤشر المراحل
+            updateStageIndicator();
+            
+            // حفظ التقدم
+            saveToLocalStorage();
+            
+            // إذا كنا ننتقل للمرحلة 3، نقوم بتوليد الحسابات
+            if (stageNumber === 3) {
+                generateCalculations();
+                updateProgressBars();
+            }
+        }
+
+        // تحديث مؤشر المراحل
+        function updateStageIndicator() {
+            const currentStage = appState.currentStage;
+            
+            // تحديث النقاط
+            document.querySelectorAll('.stage').forEach((stage, index) => {
+                const stageNum = index + 1;
+                
+                stage.classList.remove('active', 'completed');
+                
+                if (stageNum === currentStage) {
+                    stage.classList.add('active');
+                } else if (stageNum < currentStage) {
+                    stage.classList.add('completed');
+                }
+            });
+            
+            // تحديث خط التقدم
+            const progressPercentage = ((currentStage - 1) / 2) * 100;
+            stageElements.progressLine.style.width = `${progressPercentage}%`;
+        }
+
+        // تحديث مؤشر الجاهزية
+        function updateReadinessIndicator(percentage) {
+            stageElements.readinessFill.style.width = `${percentage}%`;
+            stageElements.readinessPercent.textContent = `${percentage}%`;
+        }
+
+        // محاكاة تحديد الموقع عبر GPS
+        function simulateGPSLocation() {
+            // في تطبيق حقيقي، نستخدم Geolocation API
+            // هنا نقوم بمحاكاة النتيجة
+            
+            appState.locationData.autoDetected = true;
+            appState.locationData.city = "الرياض";
+            appState.locationData.latitude = 24.7136;
+            appState.locationData.longitude = 46.6753;
+            
+            document.getElementById('city').value = appState.locationData.city;
+            document.getElementById('latitude').value = appState.locationData.latitude + "°";
+            document.getElementById('longitude').value = appState.locationData.longitude + "°";
+            
+            // تحديث الدولة بناءً على الإحداثيات (محاكاة)
+            stageElements.countrySelected.querySelector('span').textContent = "المملكة العربية السعودية 🇸🇦";
+            appState.locationData.country = "sa";
+            
+            updateReadinessIndicator(90);
+            
+            // عرض رسالة نجاح
+            showNotification("تم تحديد موقعك بنجاح!", "success");
+            
+            saveToLocalStorage();
+        }
+
+        // تحديث المدينة بناءً على الدولة المحددة
+        function updateCityByCountry(countryCode) {
+            const cityMap = {
+                'sa': 'الرياض',
+                'ae': 'دبي',
+                'eg': 'القاهرة',
+                'jo': 'عمان',
+                'lb': 'بيروت',
+                'other': 'المدينة'
+            };
+            
+            const city = cityMap[countryCode] || 'الرياض';
+            document.getElementById('city').value = city;
+            appState.locationData.city = city;
+            
+            // تحديث الإحداثيات بناءً على المدينة (محاكاة)
+            const coordinates = {
+                'الرياض': { lat: 24.7136, lng: 46.6753 },
+                'دبي': { lat: 25.2048, lng: 55.2708 },
+                'القاهرة': { lat: 30.0444, lng: 31.2357 },
+                'عمان': { lat: 31.9497, lng: 35.9328 },
+                'بيروت': { lat: 33.8938, lng: 35.5018 },
+                'المدينة': { lat: 24.7136, lng: 46.6753 }
+            };
+            
+            if (coordinates[city]) {
+                document.getElementById('latitude').value = coordinates[city].lat + "°";
+                document.getElementById('longitude').value = coordinates[city].lng + "°";
+                
+                appState.locationData.latitude = coordinates[city].lat;
+                appState.locationData.longitude = coordinates[city].lng;
+            }
+        }
+
+        // توليد الحسابات بناءً على بيانات المستخدم
+        function generateCalculations() {
+            // في تطبيق حقيقي، ستكون هنا حسابات فلكية معقدة
+            // هنا نقوم بمحاكاة النتائج
+            
+            const { age, skinType, season } = appState.userData;
+            
+            // ضبط مؤشرات التقدم بناءً على البيانات
+            let vitaminD = 70;
+            let energy = 90;
+            let efficiency = 50;
+            
+            if (age > 50) vitaminD -= 10;
+            if (skinType >= 5) vitaminD += 15;
+            if (season === 'summer') efficiency += 20;
+            if (season === 'winter') efficiency -= 10;
+            
+            appState.calculations.progress.vitaminD = vitaminD;
+            appState.calculations.progress.energy = energy;
+            appState.calculations.progress.efficiency = efficiency;
+        }
+
+        // تحديث شريط التقدم
+        function updateProgressBars() {
+            stageElements.vitaminDValue.textContent = `${appState.calculations.progress.vitaminD}%`;
+            stageElements.vitaminDBar.style.width = `${appState.calculations.progress.vitaminD}%`;
+            
+            stageElements.energyValue.textContent = `${appState.calculations.progress.energy}%`;
+            stageElements.energyBar.style.width = `${appState.calculations.progress.energy}%`;
+            
+            stageElements.efficiencyValue.textContent = `${appState.calculations.progress.efficiency}%`;
+            stageElements.efficiencyBar.style.width = `${appState.calculations.progress.efficiency}%`;
+        }
+
+        // نظام مؤقت التدريبات
+        function startExerciseTimer() {
+            if (appState.training.isActive) return;
+            
+            appState.training.isActive = true;
+            stageElements.startExercise.disabled = true;
+            stageElements.pauseExercise.disabled = false;
+            
+            // بدء مؤتمر التنفس
+            startBreathingAnimation();
+            
+            appState.training.timerInterval = setInterval(() => {
+                appState.training.timeLeft--;
+                
+                if (appState.training.timeLeft <= 0) {
+                    clearInterval(appState.training.timerInterval);
+                    appState.training.timeLeft = 0;
+                    appState.training.isActive = false;
+                    stageElements.startExercise.disabled = false;
+                    stageElements.pauseExercise.disabled = true;
+                    
+                    // إيقاف مؤتمر التنفس
+                    stopBreathingAnimation();
+                    
+                    showNotification("اكتمل التمرين بنجاح!", "success");
+                    
+                    // تحديث مؤشرات التقدم
+                    appState.calculations.progress.energy = Math.min(100, appState.calculations.progress.energy + 5);
+                    appState.calculations.progress.vitaminD = Math.min(100, appState.calculations.progress.vitaminD + 3);
+                    updateProgressBars();
+                }
+                
+                updateExerciseTimerDisplay();
+            }, 1000);
+        }
+        
+        function pauseExerciseTimer() {
+            if (!appState.training.isActive) return;
+            
+            clearInterval(appState.training.timerInterval);
+            appState.training.isActive = false;
+            
+            stageElements.startExercise.disabled = false;
+            stageElements.pauseExercise.disabled = true;
+            
+            // إيقاف مؤتمر التنفس
+            stopBreathingAnimation();
+        }
+        
+        function resetExerciseTimer() {
+            clearInterval(appState.training.timerInterval);
+            appState.training.timeLeft = 272;
+            appState.training.isActive = false;
+            
+            updateExerciseTimerDisplay();
+            
+            stageElements.startExercise.disabled = false;
+            stageElements.pauseExercise.disabled = true;
+            
+            // إيقاف وإعادة مؤتمر التنفس
+            stopBreathingAnimation();
+            stageElements.breathingCircle.textContent = "تنفس\nامسك\nأخرج";
+        }
+        
+        function updateExerciseTimerDisplay() {
+            const minutes = Math.floor(appState.training.timeLeft / 60);
+            const seconds = appState.training.timeLeft % 60;
+            stageElements.exerciseTimer.textContent = 
+                `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+        }
+
+        // مؤتمر التنفس
+        function startBreathingAnimation() {
+            let phase = 0;
+            const phases = ["تنفس", "امسك", "أخرج"];
+            const phaseTimes = [4000, 7000, 8000]; // 4-7-8
+            
+            function updateBreathing() {
+                if (!appState.training.isActive) return;
+                
+                stageElements.breathingCircle.textContent = phases[phase];
+                stageElements.breathingCircle.style.animationDuration = (phaseTimes[phase] / 1000) + "s";
+                
+                phase = (phase + 1) % 3;
+                
+                setTimeout(updateBreathing, phaseTimes[(phase + 2) % 3]);
+            }
+            
+            updateBreathing();
+        }
+        
+        function stopBreathingAnimation() {
+            stageElements.breathingCircle.style.animationDuration = "4s";
+        }
+
+        // اختيار تمرين
+        function selectExercise(exerciseId) {
+            appState.training.currentExercise = exerciseId;
+            
+            // إزالة التحديد من جميع التمارين
+            document.querySelectorAll('.exercise-item').forEach(item => {
+                item.style.backgroundColor = '';
+            });
+            
+            // إضافة التحديد للتمرين المختار
+            document.querySelector(`.exercise-item[data-exercise="${exerciseId}"]`).style.backgroundColor = 'rgba(255, 152, 0, 0.1)';
+            
+            // ضبط الوقت بناءً على التمرين
+            const exerciseTimes = {
+                1: 272, // 4:32
+                2: 300, // 5:00
+                3: 240, // 4:00
+                4: 360  // 6:00
+            };
+            
+            appState.training.timeLeft = exerciseTimes[exerciseId] || 272;
+            updateExerciseTimerDisplay();
+            
+            showNotification(`تم اختيار التمرين ${exerciseId}`, "success");
+        }
+
+        // إعداد التنبيه
+        function setReminder(time) {
+            if (!("Notification" in window)) {
+                showNotification("متصفحك لا يدعم الإشعارات", "warning");
+                return;
+            }
+            
+            if (Notification.permission === "granted") {
+                scheduleNotification(time);
+            } else if (Notification.permission !== "denied") {
+                Notification.requestPermission().then(permission => {
+                    if (permission === "granted") {
+                        scheduleNotification(time);
+                    }
+                });
+            }
+        }
+        
+        function scheduleNotification(time) {
+            const now = new Date();
+            const [hours, minutes] = time.split(':').map(Number);
+            const notificationTime = new Date();
+            notificationTime.setHours(hours, minutes, 0, 0);
+            
+            if (notificationTime < now) {
+                notificationTime.setDate(notificationTime.getDate() + 1);
+            }
+            
+            const timeUntilNotification = notificationTime.getTime() - now.getTime();
+            
+            setTimeout(() => {
+                new Notification("النظام الشمسي الذهبي", {
+                    body: `حان وقت جلستك الشمسية! ${time}`,
+                    icon: "https://cdn-icons-png.flaticon.com/512/869/869869.png"
+                });
+                
+                showNotification(`تم ضبط تنبيه لـ ${time}`, "success");
+            }, timeUntilNotification);
+        }
+
+        // فتح نافذة حفظ التقرير
+        function openSaveModal() {
+            stageElements.saveModal.classList.add('active');
+        }
+        
+        function closeSaveModal() {
+            stageElements.saveModal.classList.remove('active');
+        }
+        
+        // حفظ التقرير
+        function saveReport() {
+            const format = document.querySelector('#formatGroup .radio-option.selected').getAttribute('data-format');
+            const fileName = document.getElementById('reportName').value || 'تقرير-الشمسي-الذهبي';
+            
+            // توليد محتوى التقرير
+            const reportContent = generateReportContent();
+            
+            if (format === 'text') {
+                downloadTextReport(reportContent, fileName);
+            } else if (format === 'pdf') {
+                // محاكاة حفظ PDF (في تطبيق حقيقي نستخدم مكتبة مثل jsPDF)
+                simulatePdfDownload(reportContent, fileName);
+            } else if (format === 'image') {
+                // محاكاة حفظ صورة
+                simulateImageDownload(fileName);
+            }
+            
+            closeSaveModal();
+            showNotification("تم حفظ التقرير بنجاح!", "success");
+        }
+        
+        function generateReportContent() {
+            return `
+تقرير النظام الشمسي الذهبي
+=============================
+تاريخ التقرير: ${new Date().toLocaleDateString('ar-SA')}
+
+البيانات الشخصية:
+-----------------
+العمر: ${appState.userData.age}
+النوع: ${appState.userData.gender}
+نوع البشرة: ${appState.userData.skinType}
+الفصل الحالي: ${appState.userData.season}
+
+الموقع:
+-------
+الدولة: ${stageElements.countrySelected.querySelector('span').textContent}
+المدينة: ${appState.locationData.city}
+الإحداثيات: ${appState.locationData.latitude}°, ${appState.locationData.longitude}°
+
+الأوقات الذهبية المقترحة:
+------------------------
+${appState.calculations.goldenTimes.map((time, index) => 
+    `${index + 1}. ${time.time} - ${time.duration}: ${time.description}`
+).join('\n')}
+
+مؤشرات التقدم:
+-------------
+فيتامين د: ${appState.calculations.progress.vitaminD}%
+الطاقة: ${appState.calculations.progress.energy}%
+الكفاءة: ${appState.calculations.progress.efficiency}%
+
+نصائح التخزين الأمثل:
+--------------------
+1. تعرض لظهرك 61.8% من الوقت وبطنك 38.2%
+2. اشرب 1.8 لتر ماء خلال ساعتين بعد التعرض
+3. تناول أطعمة غنية بالمغنيسيوم مساءً
+4. نم في ظلام تام لتعزيز الميلاتونين
+
+---
+تم إنشاء هذا التقرير بواسطة النظام الشمسي الذهبي
+© 2023 جميع الحقوق محفوظة
+            `;
+        }
+        
+        function downloadTextReport(content, fileName) {
+            const blob = new Blob([content], { type: 'text/plain;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `${fileName}.txt`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+        }
+        
+        function simulatePdfDownload(content, fileName) {
+            showNotification("يتم تحويل التقرير إلى PDF...", "warning");
+            setTimeout(() => {
+                // محاكاة عملية التحويل
+                downloadTextReport(content, fileName);
+            }, 1000);
+        }
+        
+        function simulateImageDownload(fileName) {
+            showNotification("يتم تحويل التقرير إلى صورة...", "warning");
+            setTimeout(() => {
+                // محاكاة عملية التحويل
+                const canvas = document.createElement('canvas');
+                canvas.width = 800;
+                canvas.height = 600;
+                const ctx = canvas.getContext('2d');
+                ctx.fillStyle = 'white';
+                ctx.fillRect(0, 0, canvas.width, canvas.height);
+                ctx.fillStyle = 'black';
+                ctx.font = '20px Tajawal';
+                ctx.fillText('تم حفظ التقرير كصورة', 100, 100);
+                
+                const link = document.createElement('a');
+                link.download = `${fileName}.png`;
+                link.href = canvas.toDataURL();
+                link.click();
+            }, 1000);
+        }
+
+        // فتح نافذة المشاركة
+        function openShareModal() {
+            stageElements.shareModal.classList.add('active');
+        }
+        
+        function closeShareModal() {
+            stageElements.shareModal.classList.remove('active');
+        }
+        
+        // مشاركة عبر واتساب
+        function shareToWhatsApp() {
+            const phoneNumber = document.getElementById('whatsappNumber').value.trim();
+            const message = document.getElementById('shareMessage').value.trim();
+            
+            if (!phoneNumber) {
+                showNotification("الرجاء إدخال رقم الهاتف", "warning");
+                return;
+            }
+            
+            // تنظيف رقم الهاتف
+            let cleanNumber = phoneNumber.replace(/\D/g, '');
+            
+            // إضافة رمز الدولة إذا لم يكن موجوداً
+            if (!cleanNumber.startsWith('966') && cleanNumber.length === 9) {
+                cleanNumber = '966' + cleanNumber;
+            }
+            
+            // توليد محتوى التقرير
+            const reportContent = generateReportContent();
+            const fullMessage = message ? `${message}\n\n${reportContent}` : reportContent;
+            
+            // ترميز الرسالة
+            const encodedMessage = encodeURIComponent(fullMessage);
+            
+            // إنشاء رابط واتساب
+            const whatsappUrl = `https://wa.me/${cleanNumber}?text=${encodedMessage}`;
+            
+            // فتح الرابط في نافذة جديدة
+            window.open(whatsappUrl, '_blank');
+            
+            closeShareModal();
+            showNotification("تم فتح واتساب للمشاركة", "success");
+            
+            // مسح الحقول
+            document.getElementById('whatsappNumber').value = '';
+            document.getElementById('shareMessage').value = '';
+        }
+
+        // تحديث التقرير
+        function refreshReport() {
+            generateCalculations();
+            updateProgressBars();
+            
+            // تحديث الأوقات الذهبية (محاكاة)
+            const now = new Date();
+            const hours = now.getHours();
+            
+            if (hours < 12) {
+                appState.calculations.goldenTimes = [
+                    { time: '08:30 ص', duration: '20 دقيقة', description: 'أفضل وقت لفيتامين د' },
+                    { time: '10:15 ص', duration: '15 دقيقة', description: 'شحن الطاقة الحيوية' },
+                    { time: '03:45 م', duration: '10 دقائق', description: 'جلسة مسائية معتدلة' }
+                ];
+            } else {
+                appState.calculations.goldenTimes = [
+                    { time: '04:00 م', duration: '15 دقيقة', description: 'جلسة مسائية' },
+                    { time: '05:30 م', duration: '10 دقيقة', description: 'تأمل شمسي' }
+                ];
+            }
+            
+            showNotification("تم تحديث التقرير بنجاح!", "success");
+        }
+
+        // إعادة تشغيل التطبيق
+        function restartApp() {
+            // إعادة تعيين الحالة
+            appState.currentStage = 1;
+            
+            // إعادة تعيين بيانات المستخدم
+            appState.userData.age = 30;
+            appState.userData.gender = 'male';
+            appState.userData.skinType = 3;
+            appState.userData.season = 'summer';
+            
+            // إعادة تعيين بيانات الموقع
+            appState.locationData.country = 'sa';
+            appState.locationData.city = 'الرياض';
+            appState.locationData.latitude = 24.7136;
+            appState.locationData.longitude = 46.6753;
+            appState.locationData.autoDetected = false;
+            appState.locationData.method = 'auto';
+            
+            // إعادة تعيين التدريبات
+            resetExerciseTimer();
+            
+            // تحديث واجهة المستخدم
+            stageElements.ageSlider.value = 30;
+            stageElements.ageValue.textContent = '30';
+            
+            document.querySelectorAll('#genderGroup .radio-option').forEach(opt => {
+                opt.classList.remove('selected');
+                if (opt.getAttribute('data-value') === 'male') {
+                    opt.classList.add('selected');
+                }
+            });
+            
+            stageElements.skinTypeSelected.querySelector('span').textContent = 'النوع 3: متوسطة (عربية نموذجية)';
+            
+            document.querySelectorAll('#seasonGroup .season-option').forEach(opt => {
+                opt.classList.remove('selected');
+                if (opt.getAttribute('data-value') === 'summer') {
+                    opt.classList.add('selected');
+                }
+            });
+            
+            document.querySelectorAll('#locationMethods .method-option').forEach(opt => {
+                opt.classList.remove('selected');
+                if (opt.getAttribute('data-method') === 'auto') {
+                    opt.classList.add('selected');
+                }
+            });
+            
+            stageElements.manualInput.classList.remove('active');
+            updateReadinessIndicator(70);
+            
+            stageElements.countrySelected.querySelector('span').textContent = 'المملكة العربية السعودية 🇸🇦';
+            document.getElementById('city').value = 'الرياض';
+            document.getElementById('latitude').value = '24.7136°';
+            document.getElementById('longitude').value = '46.6753°';
+            
+            // إعادة تعيين التمارين
+            document.querySelectorAll('.exercise-item').forEach(item => {
+                item.style.backgroundColor = '';
+            });
+            
+            // الانتقال للمرحلة الأولى
+            goToStage(1);
+            
+            // عرض رسالة
+            showNotification("تم إعادة التشغيل بنجاح. ابدأ بتعريف النظام بك!", "success");
+        }
+
+        // عرض الإشعارات
+        function showNotification(message, type) {
+            const notificationArea = document.getElementById('notificationArea');
+            
+            const notification = document.createElement('div');
+            notification.className = `notification ${type}`;
+            notification.innerHTML = `
+                <div class="notification-icon">
+                    <i class="fas fa-${type === 'success' ? 'check-circle' : type === 'error' ? 'exclamation-circle' : 'exclamation-triangle'}"></i>
+                </div>
+                <div>${message}</div>
+            `;
+            
+            notificationArea.appendChild(notification);
+            
+            // إظهار الإشعار
+            setTimeout(() => {
+                notification.classList.add('show');
+            }, 10);
+            
+            // إخفاء الإشعار بعد 3 ثوانٍ
+            setTimeout(() => {
+                notification.classList.remove('show');
+                setTimeout(() => {
+                    if (notification.parentNode) {
+                        notification.parentNode.removeChild(notification);
+                    }
+                }, 300);
+            }, 3000);
+        }
+
+        // حفظ البيانات في localStorage
+        function saveToLocalStorage() {
+            localStorage.setItem('solarSystemApp', JSON.stringify(appState));
+        }
+
+        // تحميل البيانات من localStorage
+        function loadFromLocalStorage() {
+            const savedData = localStorage.getItem('solarSystemApp');
+            if (savedData) {
+                const parsedData = JSON.parse(savedData);
+                
+                // تحديث الحالة بالبيانات المحفوظة
+                Object.assign(appState, parsedData);
+                
+                // تحديث واجهة المستخدم
+                stageElements.ageSlider.value = appState.userData.age;
+                stageElements.ageValue.textContent = appState.userData.age;
+                
+                // تحديث نوع الجنس
+                document.querySelectorAll('#genderGroup .radio-option').forEach(opt => {
+                    opt.classList.remove('selected');
+                    if (opt.getAttribute('data-value') === appState.userData.gender) {
+                        opt.classList.add('selected');
+                    }
+                });
+                
+                // تحديث الفصل
+                document.querySelectorAll('#seasonGroup .season-option').forEach(opt => {
+                    opt.classList.remove('selected');
+                    if (opt.getAttribute('data-value') === appState.userData.season) {
+                        opt.classList.add('selected');
+                    }
+                });
+                
+                // تحديث طريقة تحديد الموقع
+                document.querySelectorAll('#locationMethods .method-option').forEach(opt => {
+                    opt.classList.remove('selected');
+                    if (opt.getAttribute('data-method') === appState.locationData.method) {
+                        opt.classList.add('selected');
+                        if (appState.locationData.method === 'manual') {
+                            stageElements.manualInput.classList.add('active');
+                        }
+                    }
+                });
+                
+                // الانتقال للمرحلة المحفوظة
+                goToStage(appState.currentStage);
+            }
+        }
+    </script>
+</body>
+</html>
